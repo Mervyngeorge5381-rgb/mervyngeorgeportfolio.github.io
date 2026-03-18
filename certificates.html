@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mervyn George | Certifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
+      --dark: #0f172a;
+      --darker: #020617;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--darker);
+      color: var(--light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: var(--darker);
+      overflow: hidden;
+    }
+
+    .bg-animation::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 40%),
+                  radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+      animation: rotate 30s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(20px);
+      background: rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(15, 23, 42, 0.95);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-1);
+      transition: width 0.3s ease;
+    }
+
+    .logo:hover::after {
+      width: 100%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-1);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::before,
+    .nav-links a.active::before {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--light);
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    main {
+      padding-top: 100px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Certificates Grid */
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0 6rem;
+    }
+
+    .certificate-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .certificate-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-1);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .certificate-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .certificate-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .certificate-image-wrapper {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+    }
+
+    .certificate-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .certificate-card:hover .certificate-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .certificate-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .certificate-card:hover .certificate-overlay {
+      opacity: 1;
+    }
+
+    .view-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--gradient-1);
+      color: white;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .certificate-card:hover .view-badge {
+      transform: translateY(0);
+    }
+
+    .certificate-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .certificate-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .certificate-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--light);
+      line-height: 1.3;
+    }
+
+    .certificate-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .certificate-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Stats Section */
+    .stats {
+      padding: 4rem 2rem;
+      background: var(--glass);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 4rem;
+    }
+
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      position: relative;
+    }
+
+    .stat-item::after {
+      content: '';
+      position: absolute;
+      right: -1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 50px;
+      background: var(--glass-border);
+    }
+
+    .stat-item:last-child::after {
+      display: none;
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: var(--gradient-1);
+      opacity: 0.1;
+      filter: blur(100px);
+      border-radius: 50%;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta p {
+      color: var(--gray);
+      font-size: 1.125rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient-1);
+      color: white;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--glass);
+      color: var(--light);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--glass-border);
+      background: var(--dark);
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: var(--gray);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Loading Animation */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-circle {
+      width: 50px;
+      height: 50px;
+      border: 3px solid var(--glass-border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--darker);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .certificates-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-item::after {
+        display: none;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-circle"></div>
+  </div>
+
+  <!-- Background Animation -->
+  <div class="bg-animation"></div>
+
+  <!-- Navigation -->
+  <header id="header">
+    <nav>
+      <a href="index.html" class="logo">MG.</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="Certificates.html" class="active">Certifications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section Header -->
+    <section class="section-header reveal">
+      <div class="section-tag">
+        <i data-lucide="award" style="width: 16px; height: 16px;"></i>
+        Achievements
+      </div>
+      <h1 class="section-title">Certifications</h1>
+      <p class="section-subtitle">
+        Here are some of the certifications I have earned in my journey as a Creative Computing student. These courses have helped me build a strong foundation in web development, AI, and design.
+      </p>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats reveal">
+      <div class="stats-container">
+        <div class="stat-item">
+          <span class="stat-number" data-target="6">0</span>
+          <p class="stat-label">Certificates</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="4">0</span>
+          <p class="stat-label">Categories</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="50">0</span>
+          <p class="stat-label">Hours Learned</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="100">0</span>
+          <p class="stat-label">% Completion</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Grid -->
+    <section class="container">
+      <div class="certificates-grid">
+        
+        <article class="certificate-card reveal">
+          <a href="https://www.linkedin.com/learning/certificates/c8a9c31db723fe1f308e320d1ad340c93278c39f9c9739934f94af5eb82dacd9?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="certificate-image-wrapper">
+              <img src="Images/INTRODUCTION TO ARTIFICIAL INTELLIGENCE (LINKEDIN LEARNING CERTIFICATE).jpeg" alt="Introduction to Artificial Intelligence" />
+              <div class="certificate-overlay">
+                <span class="view-badge">
+                  <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                  View Certificate
+                </span>
+              </div>
+            </div>
+            <div class="certificate-content">
+              <div class="certificate-icon">
+                <i data-lucide="brain" style="width: 24px; height: 24px;"></i>
+              </div>
+              <h3>Introduction to Artificial Intelligence</h3>
+              <p>I earned this certificate through LinkedIn Learning by completing a comprehensive course that introduced the foundational concepts of AI. The course covered key topics such as machine learning, neural networks, natural language processing, and real-world applications of AI.</p>
+              <div class="certificate-meta">
+                <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                <span>LinkedIn Learning</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <article class="certificate-card reveal">
+          <a href="https://www.linkedin.com/learning/certificates/b07dc075b9c611025ed2b0e2a8bcf299392f25d8f924f40c58942b74531520b2?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="certificate-image-wrapper">
+              <img src="Images/LINKED IN LEARNING CERTIFICATE ( CREATING A RESPONSIVE WEB DESIGN).jpg" alt="Creating a Responsive Web Design" />
+              <div class="certificate-overlay">
+                <span class="view-badge">
+                  <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                  View Certificate
+                </span>
+              </div>
+            </div>
+            <div class="certificate-content">
+              <div class="certificate-icon">
+                <i data-lucide="smartphone" style="width: 24px; height: 24px;"></i>
+              </div>
+              <h3>Creating a Responsive Web Design</h3>
+              <p>I earned this certificate by completing an in-depth course focused on building websites that adapt seamlessly to different screen sizes and devices. Through hands-on projects, I learned flexible grids, media queries, and mobile-first design principles.</p>
+              <div class="certificate-meta">
+                <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                <span>LinkedIn Learning</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <article class="certificate-card reveal">
+          <a href="https://www.linkedin.com/learning/certificates/7b2c867ecac5e29dd1c3a2c573ac4328e7853eb7f7ec232be1ee22ae76f2807c?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="certificate-image-wrapper">
+              <img src="Images/IT SECURITY (LINKEDIN LEARNING CERTIFICATE).jpeg" alt="IT Security" />
+              <div class="certificate-overlay">
+                <span class="view-badge">
+                  <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                  View Certificate
+                </span>
+              </div>
+            </div>
+            <div class="certificate-content">
+              <div class="certificate-icon">
+                <i data-lucide="shield" style="width: 24px; height: 24px;"></i>
+              </div>
+              <h3>IT Security</h3>
+              <p>I earned this certificate by completing a structured course that covered essential principles of information security. The training included network security, threat detection, encryption, and best practices for protecting data and systems.</p>
+              <div class="certificate-meta">
+                <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                <span>LinkedIn Learning</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <article class="certificate-card reveal">
+          <a href="https://www.linkedin.com/learning/certificates/5696bd51b9b1c5128cc18b1d2665ba355c736301a2e10fa6f250880c7f3fbfed?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="certificate-image-wrapper">
+              <img src="Images/THE EVOLUTION OF THOUGHTFUL ONLINE SEARCH (LINKEDIN LEARNING CERTIFICATES).jpeg" alt="The Evolution of Thoughtful Online Search" />
+              <div class="certificate-overlay">
+                <span class="view-badge">
+                  <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                  View Certificate
+                </span>
+              </div>
+            </div>
+            <div class="certificate-content">
+              <div class="certificate-icon">
+                <i data-lucide="search" style="width: 24px; height: 24px;"></i>
+              </div>
+              <h3>The Evolution of Thoughtful Online Search</h3>
+              <p>I earned this certificate after completing a course that explored how search engines have evolved to deliver more relevant, intelligent, and ethical results. The course emphasized critical thinking, keyword strategy, and search intent.</p>
+              <div class="certificate-meta">
+                <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                <span>LinkedIn Learning</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <article class="certificate-card reveal">
+          <a href="https://www.linkedin.com/learning/certificates/c8a9c31db723fe1f308e320d1ad340c93278c39f9c9739934f94af5eb82dacd9?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="certificate-image-wrapper">
+              <img src="Images/Trends That CHANGED FULL-STACK DEVELOPMENT.jpeg" alt="Trends That Changed Full-Stack Development" />
+              <div class="certificate-overlay">
+                <span class="view-badge">
+                  <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                  View Certificate
+                </span>
+              </div>
+            </div>
+            <div class="certificate-content">
+              <div class="certificate-icon">
+                <i data-lucide="layers" style="width: 24px; height: 24px;"></i>
+              </div>
+              <h3>Trends That Changed Full-Stack Development</h3>
+              <p>I earned this certificate by completing a course that highlighted the major shifts in full-stack development practices. The course covered JavaScript frameworks, serverless architecture, DevOps integration, and the growing importance of APIs.</p>
+              <div class="certificate-meta">
+                <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                <span>LinkedIn Learning</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <article class="certificate-card reveal">
+          <a href="https://www.linkedin.com/learning/certificates/fa93169f21f8eb6d158c6f2e222077dc8cbfbebc7c067a50e61c10af869e7160?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="certificate-image-wrapper">
+              <img src="Images/What is generative AI(Linkedin Learning Certificate).jpeg" alt="What is Generative AI" />
+              <div class="certificate-overlay">
+                <span class="view-badge">
+                  <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                  View Certificate
+                </span>
+              </div>
+            </div>
+            <div class="certificate-content">
+              <div class="certificate-icon">
+                <i data-lucide="sparkles" style="width: 24px; height: 24px;"></i>
+              </div>
+              <h3>What is Generative AI</h3>
+              <p>I earned this certificate by completing an introductory course that explained the fundamentals of generative artificial intelligence. The course covered how generative models like GPT and diffusion models create text, images, and other media.</p>
+              <div class="certificate-meta">
+                <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                <span>LinkedIn Learning</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+    <!-- Certificates Grid -->
+<section class="container">
+  <div class="certificates-grid">
+    
+    <!-- Existing 6 certificates (keep these exactly as they are) -->
+    
+    <!-- Certificate 7 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.linkedin.com/learning/certificates/694d017caaeb2a4665687fed722ade8feda1639bb805057e003ba26f8055b810?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Microsoft Security Essentials CSAIPP.jpeg" alt="Microsoft Security Essentials" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="code-2" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Microsoft Security Essentials</h3>
+          <p>Mastered Microsoft Security Essentials: Concepts, Solutions, and AI-Powered Protection, including identity and access management, threat protection, security posture management, data governance, compliance frameworks, and AI-driven security operations essential for a modern, defense-in-depth security strategy.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>LinkedIn Learning</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 8 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.linkedin.com/learning/certificates/db2c8192cfadb2a16bb9e8a300002a93fdf3ed56acb5c91e8ad682bb6579f04b?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Practical GitHub Actions (Linkedin Learning certificate).jpeg" alt="Practical GitHub Actions" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="atom" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Practical GitHub Actions</h3>
+          <p>Completed comprehensive training on React components, hooks, state management, and building scalable single-page applications with modern React patterns and best practices.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>LinkedIn Learning</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 9 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.linkedin.com/learning/certificates/a50f2bb68227cfb21454e70c34f0479e5ecfe21ba726ea78cd870b7b01cadb5f?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Figma Essential Training.jpeg" alt="Figma Essential Training" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="palette" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Figma Essential Training</h3>
+          <p>Learned user-centered design methodologies, wireframing, prototyping, and usability testing to create intuitive digital experiences that bridge aesthetics with functionality.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>LinkedIn Learning</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 10 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.linkedin.com/learning/certificates/95871500471aeb689b6e6a4def56c13f543fb0c6a510e4f9b21f73523e7f6b6e?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Tech Talk for Nontechnical Professionals( Linkedin Learning Certificate).jpeg" alt="Tech Talk for Nontechnical Professionals" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="bar-chart-3" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Tech Talk for Nontechnical Professionals</h3>
+          <p>This course bridges the gap between complex technical concepts and everyday business language, empowering you to confidently understand, communicate, and collaborate with technical teams to drive projects forward.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>LinkedIn Learning</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 11 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.linkedin.com/learning/certificates/84c123681a190ba80679df226794b2548ccdcc56962882b4782e94f153ef0a6b?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Cloud Computing Understanding Core Concepts.jpeg" alt="Cloud Computing Fundamentals" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="cloud" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Cloud Computing Fundamentals</h3>
+          <p>Gained understanding of cloud architecture, deployment models, and core services. Covered AWS basics, serverless computing, and cloud security best practices.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>LinkedIn Learning</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 12 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.linkedin.com/learning/certificates/27e3d5172ee8c8cc3be9a5325767b20b4ff4957416779a9881f952d2ac20fb72?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Agile Project Management with Jira Cloud 1 Projects, Boards, and Issues (Linkedin Learning Certificate).jpeg" alt="Agile Project Management" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="trello" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Agile Project Management</h3>
+          <p>Certified in Scrum methodologies, sprint planning, and agile workflows. Learned to manage development teams effectively and deliver projects iteratively.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>LinkedIn Learning</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 13 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.linkedin.com/learning/certificates/20f41cd9eb94d97cde759a587fac873e8263c3eb6ac4430ff6770bcabd056d74?trk=share_certificate" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Learning Data Analytics 1 Foundations (Linkedin Learning certificate).jpeg" alt="Learning Data Analytics" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="git-branch" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Learning Data Analytics</h3>
+          <p>Explored data analysis techniques, statistical methods, and visualization tools to extract insights from datasets and support informed decision-making.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>LinkedIn Learning</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 14 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.sololearn.com/certificates/CC-YZ9G94LM" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Python Intermediate.jpg" alt="Python Intermediate" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="container" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Python Intermediate</h3>
+          <p>Deepened my understanding of Python programming concepts, including data structures, algorithms, and object-oriented programming principles.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>SoloLearn Certification</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <!-- Certificate 15 -->
+    <article class="certificate-card reveal">
+      <a href="https://www.sololearn.com/certificates/CC-BKQW7PAS" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="certificate-image-wrapper">
+          <img src="Images/Introduction to html.jpg" alt="Introduction to HTML" />
+          <div class="certificate-overlay">
+            <span class="view-badge">
+              <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+              View Certificate
+            </span>
+          </div>
+        </div>
+        <div class="certificate-content">
+          <div class="certificate-icon">
+            <i data-lucide="lock" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3>Introduction to HTML</h3>
+          <p>Learned the fundamentals of HTML, including semantic markup, form elements, and best practices for creating accessible and well-structured web pages.</p>
+          <div class="certificate-meta">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>SoloLearn Certification</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+  </div>
+</section>
+
+    <!-- CTA Section -->
+    <section class="cta reveal">
+      <div class="cta-content">
+        <h2>Keep Learning, Keep Growing</h2>
+        <p>I'm continuously expanding my skills and knowledge. Check back soon for more certifications!</p>
+        <a href="projects.html" class="btn btn-primary">
+          View My Projects
+          <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <p style="color: var(--gray);">&copy; 2025 Mervyn George. All rights reserved.</p>
+      </div>
+      
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="Certificates.html">Certifications</a>
+      </div>
+
+      <div class="social-links">
+        <a href="#" aria-label="GitHub">
+          <i data-lucide="github" style="width: 20px; height: 20px;"></i>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <i data-lucide="linkedin" style="width: 20px; height: 20px;"></i>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <i data-lucide="twitter" style="width: 20px; height: 20px;"></i>
+        </a>
+        <a href="mailto:mervyngeorge2005@gmail.com" aria-label="Email">
+          <i data-lucide="mail" style="width: 20px; height: 20px;"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Remove loader when page loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 500);
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    const revealOnScroll = () => {
+      revealElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementTop < windowHeight - 100) {
+          element.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // Check on load
+
+    // Animated counter
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+
+    const animateCounters = () => {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / speed;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(animateCounters, 20);
+        } else {
+          counter.innerText = target + (target === 100 ? '%' : '+');
+        }
+      });
+    };
+
+    // Trigger counters when stats section is visible
+    const statsSection = document.querySelector('.stats');
+    let counted = false;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !counted) {
+          animateCounters();
+          counted = true;
+        }
+      });
+    }, { threshold: 0.5 });
+
+    observer.observe(statsSection);
+  </script>
+</body>
+</html>
